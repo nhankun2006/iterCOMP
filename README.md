@@ -1,6 +1,6 @@
 # IterCOMP: pipeline thực nghiệm
 
-Pipeline hỏi đáp multi-hop với nén ngữ cảnh theo IterCOMP, dùng Gemini API làm controller và reader, và BGE-M3 để xếp hạng bằng chứng. Tham khảo [paper IterCOMP](https://aclanthology.org/2026.acl-long.1559/).
+Pipeline hỏi đáp multi-hop với nén ngữ cảnh theo IterCOMP, dùng Gemma 4 26B qua Gemini API làm controller, Gemini làm reader, và BGE-M3 để xếp hạng bằng chứng. Tham khảo [paper IterCOMP](https://aclanthology.org/2026.acl-long.1559/).
 
 ## Chuẩn bị
 
@@ -19,11 +19,11 @@ Tạo API key tại [Google AI Studio](https://aistudio.google.com/apikey), sau 
 GEMINI_API_KEY=điền_key_ở_đây
 ```
 
-File `.env` được git bỏ qua; `.env.example` là mẫu không chứa thông tin bí mật. Controller và reader mặc định dùng `gemini-3.5-flash-lite`; có thể thay bằng model khác qua `GEMINI_CONTROLLER_MODEL` và `GEMINI_READER_MODEL` nếu project được phép sử dụng. Kiểm tra quota và giá trong Google AI Studio trước khi chạy nhiều mẫu. Mỗi mẫu IterCOMP cần tối đa 5 lần gọi controller và 1 lần gọi reader, chưa tính lần thử lại.
+File `.env` được git bỏ qua; `.env.example` là mẫu không chứa thông tin bí mật. Controller IterCOMP mặc định dùng `gemma-4-26b-a4b-it` qua Gemini API ([tài liệu Gemma](https://gemma.ai/deployment/gemini-api/)); reader mặc định dùng `gemini-3.5-flash-lite`. Đặt `ITERCOMP_CONTROLLER_MODEL`, `BRIDGECOMP_CONTROLLER_MODEL` hoặc `GEMINI_READER_MODEL` để đổi model tương ứng. Biến cũ `GEMINI_CONTROLLER_MODEL` không còn cấu hình controller của BridgeCOMP; hãy chuyển sang `BRIDGECOMP_CONTROLLER_MODEL`. Cần quyền truy cập model tương ứng. Kiểm tra quota và giá trong Google AI Studio trước khi chạy nhiều mẫu. Mỗi mẫu IterCOMP cần tối đa 5 lần gọi controller và 1 lần gọi reader, chưa tính lần thử lại.
 
-Để dùng Gemini 3.5 Flash-Lite làm controller, đặt `GEMINI_CONTROLLER_MODEL=gemini-3.5-flash-lite` trong `.env` hoặc bỏ biến này để dùng giá trị mặc định. Model controller được lưu trong cấu hình JSONL và được kiểm tra khi `--resume`.
+Để tái lập cấu hình cũ, đặt `ITERCOMP_CONTROLLER_MODEL=gemini-3.5-flash-lite` cho IterCOMP hoặc `BRIDGECOMP_CONTROLLER_MODEL=gemini-3.5-flash-lite` cho BridgeCOMP. Model controller được lưu trong cấu hình JSONL và được kiểm tra khi `--resume`: dùng file output mới khi đổi model. Kết quả benchmark cũ dùng Gemini controller không thể gộp trực tiếp với lượt chạy Gemma; việc đổi model cũng áp dụng cho BridgeCOMP.
 
-Theo cấu hình mặc định, IterCOMP dùng một lượt `gemini-3.5-flash-lite` cho cả quyết định đủ bằng chứng và sinh câu hỏi phụ; reader cũng dùng model này. BridgeCOMP tách controller: gate `gemini-decision-2` quyết định đủ bằng chứng, còn `gemini-3.5-flash-lite` sinh câu hỏi phụ khi cần; reader chính vẫn là `gemini-3.5-flash-lite`. Các phương pháp `raw`, `oracle` và `single` không gọi controller hay gate, chỉ gọi reader. Kiểm tra độ bền reader với 3.1 là lần chạy riêng như bên dưới.
+Theo cấu hình mặc định, IterCOMP dùng một lượt `gemma-4-26b-a4b-it` cho cả quyết định đủ bằng chứng và sinh câu hỏi phụ; reader dùng `gemini-3.5-flash-lite`. BridgeCOMP tách controller: gate `gemini-decision-2` quyết định đủ bằng chứng, còn `gemma-4-26b-a4b-it` sinh câu hỏi phụ khi cần; reader chính vẫn là `gemini-3.5-flash-lite`. Các phương pháp `raw`, `oracle` và `single` không gọi controller hay gate, chỉ gọi reader. Kiểm tra độ bền reader với 3.1 là lần chạy riêng như bên dưới.
 
 Để kiểm tra độ bền với reader `gemini-3.1-flash-lite`, chạy lại từng phương pháp trên cùng tập mẫu với `--reader-model gemini-3.1-flash-lite` và file output mới, ví dụ:
 

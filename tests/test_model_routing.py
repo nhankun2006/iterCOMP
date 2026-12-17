@@ -30,7 +30,8 @@ class ModelRoutingTests(unittest.TestCase):
         for method in ('itercomp', 'bridgecomp'):
             with self.subTest(method=method):
                 llm = Gemini.__new__(Gemini)
-                llm.controller_model = llm.reader_model = 'gemini-3.5-flash-lite'
+                llm.controller_model = 'gemma-4-26b-a4b-it'
+                llm.reader_model = 'gemini-3.5-flash-lite'
                 llm.usage = dict(calls=0, input_tokens=0, output_tokens=0, thought_tokens=0)
                 llm.last_generation_usage = None
                 llm.gate = Mock(side_effect=[0.1, 0.9])
@@ -41,8 +42,8 @@ class ModelRoutingTests(unittest.TestCase):
                     outputs = [{'follow_up_question': 'What next?'}, {'answer': 'Paris'}]
                 llm.generate = Mock(side_effect=outputs)
                 run_example(example, method, llm, Retriever(), max_iterations=2)
-                self.assertTrue(all(call.args[0] == 'gemini-3.5-flash-lite'
-                                    for call in llm.generate.call_args_list))
+                self.assertEqual([call.args[0] for call in llm.generate.call_args_list],
+                                 [llm.controller_model] * (len(outputs) - 1) + [llm.reader_model])
                 self.assertEqual(llm.gate.call_count, 2 if method == 'bridgecomp' else 0)
                 self.assertEqual(llm.generate.call_count, len(outputs))
 
