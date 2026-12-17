@@ -539,7 +539,7 @@
 
       <div class="page-num">
         <span>LM10: Prompt Compression for Multi-Step QA</span>
-        <span>2 / 16</span>
+        <span>2 / 17</span>
       </div>
     </section>
 
@@ -620,7 +620,7 @@
 
       <div class="page-num">
         <span>LM10: Prompt Compression for Multi-Step QA</span>
-        <span>3 / 16</span>
+        <span>3 / 17</span>
       </div>
     </section>
 
@@ -773,7 +773,7 @@
 
       <div class="page-num">
         <span>LM10: Prompt Compression for Multi-Step QA</span>
-        <span>4 / 16</span>
+        <span>4 / 17</span>
       </div>
     </section>
 
@@ -843,7 +843,7 @@
 
       <div class="page-num">
         <span>LM10: Prompt Compression for Multi-Step QA</span>
-        <span>5 / 16</span>
+        <span>5 / 17</span>
       </div>
     </section>
 
@@ -906,7 +906,7 @@
 
       <div class="page-num">
         <span>LM10: Prompt Compression for Multi-Step QA</span>
-        <span>6 / 16</span>
+        <span>6 / 17</span>
       </div>
     </section>
 
@@ -1043,7 +1043,7 @@
 
       <div class="page-num">
         <span>LM10: Section 4.2, Yun &amp; Kim (ACL 2026)</span>
-        <span>7 / 16</span>
+        <span>7 / 17</span>
       </div>
     </section>
 
@@ -1132,7 +1132,7 @@
 
       <div class="page-num">
         <span>LM10: Prompt Compression for Multi-Step QA</span>
-        <span>8 / 16</span>
+        <span>8 / 17</span>
       </div>
     </section>
 
@@ -1211,7 +1211,7 @@
 
       <div class="page-num">
         <span>LM10: Prompt Compression for Multi-Step QA</span>
-        <span>9 / 16</span>
+        <span>9 / 17</span>
       </div>
     </section>
 
@@ -1288,7 +1288,7 @@
 
       <div class="page-num">
         <span>LM10: Prompt Compression for Multi-Step QA</span>
-        <span>10 / 16</span>
+        <span>10 / 17</span>
       </div>
     </section>
 
@@ -1360,7 +1360,7 @@
 
       <div class="page-num">
         <span>LM10: Prompt Compression for Multi-Step QA</span>
-        <span>11 / 16</span>
+        <span>11 / 17</span>
       </div>
     </section>
 
@@ -1419,7 +1419,7 @@
 
       <div class="page-num">
         <span>LM10: Prompt Compression for Multi-Step QA</span>
-        <span>12 / 16</span>
+        <span>12 / 17</span>
       </div>
     </section>
 
@@ -1498,7 +1498,7 @@
 
       <div class="page-num">
         <span>LM10: Prompt Compression for Multi-Step QA</span>
-        <span>13 / 16</span>
+        <span>13 / 17</span>
       </div>
     </section>
 
@@ -1641,11 +1641,42 @@
 
       <div class="page-num">
         <span>LM10: Prompt Compression for Multi-Step QA</span>
-        <span>14 / 16</span>
+        <span>14 / 17</span>
       </div>
     </section>
 
     <section class="slide" data-slide="15">
+      <div class="sec-note">7. Kết quả thực nghiệm</div>
+      <h1 class="title">BridgeCOMP: kết quả chạy thử</h1>
+      <p class="lead">Kết quả trên các câu đã hoàn thành trước khi dừng, chưa phải toàn bộ tập dữ liệu.</p>
+
+      <div class="content" style="justify-content:center; gap:20px;">
+        <table class="booktabs" style="font-size:18px;">
+          <thead>
+            <tr><th style="width:36%; font-size:17px;">Chỉ số</th><th style="width:32%; font-size:17px;">MuSiQue dev (EN)</th><th style="font-size:17px;">VIMQA validation (VI)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Số câu hoàn thành</strong></td><td>68 / 2.417</td><td>10 / 1.003</td></tr>
+            <tr><td><strong>EM / F1</strong></td><td>32,35% / <strong>40,65%</strong></td><td>40,00% / <strong>65,76%</strong></td></tr>
+            <tr><td>Vòng lặp trung bình</td><td>3,16</td><td>1,50</td></tr>
+            <tr><td>Thời gian trung bình / câu</td><td>28,34 giây</td><td>12,91 giây</td></tr>
+            <tr><td>Token input reader / câu</td><td>718,57</td><td>412,00</td></tr>
+            <tr><td>Token context giữ lại (BGE-M3)</td><td>29,15%</td><td>22,07%</td></tr>
+          </tbody>
+        </table>
+        <div style="font-size:14px; line-height:1.55; color:#444; border-left:3px solid #4B7F52; padding-left:14px;">
+          <strong>Cấu hình:</strong> Gate Gemini Decision 2; reader Gemini 3.5 Flash-Lite. MuSiQue gộp 53 câu dùng controller Gemini 3.5 Flash-Lite và 15 câu dùng Gemma 4 26B; 10 câu VIMQA dùng Gemini controller.<br>
+          <strong>Giới hạn:</strong> mẫu nhỏ, chưa chạy full; không so sánh trực tiếp hai controller vì chúng xử lý các câu khác nhau. Chuẩn hóa F1 chưa được xác thực riêng cho tiếng Việt.
+        </div>
+      </div>
+
+      <div class="page-num">
+        <span>LM10: Prompt Compression for Multi-Step QA</span>
+        <span>15 / 17</span>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="16">
       <div class="sec-note">8. Tóm tắt &amp; hướng phát triển</div>
       <h1 class="title">Tóm tắt đề xuất &amp; hướng phát triển</h1>
 
@@ -1685,11 +1716,11 @@
 
       <div class="page-num">
         <span>LM10: Prompt Compression for Multi-Step QA</span>
-        <span>15 / 16</span>
+        <span>16 / 17</span>
       </div>
     </section>
 
-    <section class="slide" data-slide="16">
+    <section class="slide" data-slide="17">
       <div class="sec-note">9. Tài liệu tham khảo</div>
       <h1 class="title">Tài liệu tham khảo</h1>
       <p class="lead" style="margin-bottom:12px; font-size:14.5px;">Các bài báo, bộ dữ liệu và công cụ được trích dẫn trong bài trình bày (số liệu đối chứng ở Tables 3, 6 lấy từ Yun &amp; Kim [1]).</p>
@@ -1724,7 +1755,7 @@
 
       <div class="page-num">
         <span>LM10: Prompt Compression for Multi-Step QA</span>
-        <span>16 / 16</span>
+        <span>17 / 17</span>
       </div>
     </section>
 
@@ -1733,7 +1764,7 @@
   <!-- Minimal Presenter Controls (Hidden when printing) -->
   <div id="presenter-bar" aria-label="Điều khiển trình chiếu">
     <button id="btn-prev" title="Slide trước (←)">◀</button>
-    <span id="slide-counter">01 / 16</span>
+    <span id="slide-counter">01 / 17</span>
     <button id="btn-next" title="Slide sau (→)">▶</button>
     <button id="btn-grid" title="Xem lưới tất cả slide (G)">Lưới (G)</button>
     <button id="btn-print" class="primary" title="Xuất PDF 16:9">Lưu PDF / Print</button>
