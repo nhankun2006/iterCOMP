@@ -534,12 +534,12 @@
 <text x="16" y="490" text-anchor="start" font-family="STIX Two Text" font-size="12.2" fill="#333"><tspan font-weight="700" fill="#222">Đầu vào:</tspan> câu hỏi nhiều bước + 20 đoạn tìm được   <tspan fill="#94A3B8">|</tspan>   <tspan font-weight="700" fill="#222">Đầu ra:</tspan> tập câu nguyên văn đã lọc (giữ đủ bằng chứng)</text>
 <text x="16" y="508" text-anchor="start" font-family="STIX Two Text" font-size="12.2" fill="#333"><tspan font-weight="700" fill="#222">Phạm vi:</tspan> chỉ nén khối ngữ cảnh (không sửa bộ tìm kiếm, không sửa câu hỏi, không viết lại câu hay huấn luyện lại LLM)</text>
 </svg>
-        <div class="caption" style="margin-top:4px;">Số liệu 40/50 câu: nhóm tự chạy xếp hạng 20 đoạn bằng bge-m3 theo câu hỏi gốc trên 50 câu dev đầu của MuSiQue; nếu cắt sớm đúng top 2 đến 4 đoạn bằng chứng thì 40/50 câu (80%) bị thiếu.</div>
+        <div class="caption" style="margin-top:4px;">Số liệu 40/50 câu: nhóm tự chạy xếp hạng 20 đoạn bằng bge-m3 theo câu hỏi gốc trên 50 câu đầu tập đánh giá (dev) của MuSiQue; nếu cắt sớm đúng top 2 đến 4 đoạn bằng chứng thì 40/50 câu (80%) bị thiếu.</div>
       </div>
 
       <div class="page-num">
         <span>LM10: Prompt Compression for Multi-Step QA</span>
-        <span>2 / 15</span>
+        <span>2 / 16</span>
       </div>
     </section>
 
@@ -620,7 +620,7 @@
 
       <div class="page-num">
         <span>LM10: Prompt Compression for Multi-Step QA</span>
-        <span>3 / 15</span>
+        <span>3 / 16</span>
       </div>
     </section>
 
@@ -672,7 +672,7 @@
   <path d="m6 6 12 12" /></g>
 <text x="52" y="263" text-anchor="start" font-family="STIX Two Text" font-weight="700" font-size="14" fill="#B83227">Vấn đề</text>
 <foreignObject x="26" y="272" width="306" height="82">
-  <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:'STIX Two Text',serif; font-size:13px; line-height:1.48; color:#333; text-align:justify;">Mỗi câu hỏi tốn tới <strong style="color:#B83227;">1,703 token</strong> (94% câu thừa), tăng chi phí và làm LLM loãng chú ý. <em>(Tham chiếu bài gốc trên tập MuSiQue: không nén F1 chỉ đạt <strong style="color:#B83227;">19.92</strong>.)</em></div>
+  <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:'STIX Two Text',serif; font-size:13px; line-height:1.48; color:#333; text-align:justify;">Trên ví dụ này phải đọc tới <strong style="color:#B83227;">1,703 token</strong> (94% câu thừa), làm LLM loãng chú ý. <em>(Bài IterCOMP trên MuSiQue: không nén F1 chỉ đạt <strong style="color:#B83227;">19.92/100</strong>, rất thấp do nhiễu.)</em></div>
 </foreignObject>
 <rect x="378" y="0" width="358" height="370" rx="10" fill="#EAF3FD" stroke="#2B6CB0" stroke-width="1.4"/>
 <g transform="translate(396.0,19.0) scale(0.95)" fill="none" stroke="#2B6CB0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" /></g>
@@ -755,7 +755,7 @@
 <g transform="translate(780.0,248.0) scale(0.8333333333333334)" fill="none" stroke="#4B7F52" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6" /></g>
 <text x="808" y="263" text-anchor="start" font-family="STIX Two Text" font-weight="700" font-size="14" fill="#2F5E36">Ưu điểm</text>
 <foreignObject x="782" y="272" width="306" height="82">
-  <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:'STIX Two Text',serif; font-size:13px; line-height:1.48; color:#333; text-align:justify;">Giảm từ 1,703 xuống <strong style="color:#2F5E36;">250 token (-85%)</strong>, giữ đủ bằng chứng nhờ sinh câu hỏi phụ tìm bước 2. <em>(Tham chiếu bài gốc trên tập MuSiQue: F1 tăng lên <strong style="color:#2F5E36;">27.36</strong>.)</em></div>
+  <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:'STIX Two Text',serif; font-size:13px; line-height:1.48; color:#333; text-align:justify;">Trên ví dụ này giảm từ 1,703 xuống <strong style="color:#2F5E36;">250 token (-85%)</strong> mà giữ đủ bằng chứng bước 2. <em>(Bài IterCOMP trên MuSiQue: F1 tăng lên <strong style="color:#2F5E36;">27.36/100 (+7.44)</strong>.)</em></div>
 </foreignObject>
 <rect x="0" y="384" width="13" height="18" rx="2" fill="#9EC5F0" stroke="#2B6CB0"/>
 <text x="20" y="398" text-anchor="start" font-family="STIX Two Text" font-size="12.5" fill="#444">câu của đoạn "Chí Phèo" được giữ</text>
@@ -768,12 +768,12 @@
 <rect x="110" y="418" width="900" height="44" rx="10" fill="#F4FAF5" stroke="#4B7F52" stroke-width="1.8"/>
 <text x="560" y="446" text-anchor="middle" font-family="STIX Two Text" font-weight="700" font-size="15.5" fill="#1E3A24">Cần: giữ đủ câu như cách C, nhưng ít câu thừa và ít lần gọi LLM hơn</text>
 </svg>
-        <div class="caption">Cột B và C chạy thật trên ví dụ Chí Phèo bằng cách chấm của IterCOMP (bge-m3, mỗi vòng giữ 10% câu điểm cao nhất). Vòng 2 dùng câu hỏi phụ "Nam Cao sinh ra ở đâu?" do nhóm viết thay LLM. F1 19.92 là của cách A trên MuSiQue, theo bài IterCOMP.</div>
+        <div class="caption">Số token (1,703, 153, 250) do nhóm tự chạy thử cách chấm điểm bge-m3 của IterCOMP trên ví dụ Chí Phèo (giữ top 10% mỗi vòng; vòng 2 mô phỏng truy vấn "Nam Cao sinh ra ở đâu?"). Số F1 (thang 0 đến 100) lấy từ kết quả MuSiQue trong bài IterCOMP.</div>
       </div>
 
       <div class="page-num">
         <span>LM10: Prompt Compression for Multi-Step QA</span>
-        <span>4 / 15</span>
+        <span>4 / 16</span>
       </div>
     </section>
 
@@ -843,7 +843,7 @@
 
       <div class="page-num">
         <span>LM10: Prompt Compression for Multi-Step QA</span>
-        <span>5 / 15</span>
+        <span>5 / 16</span>
       </div>
     </section>
 
@@ -864,7 +864,7 @@
 <text x="14" y="280" text-anchor="start" font-family="STIX Two Text" font-weight="700" font-size="12" fill="#777">Dùng để</text>
 <foreignObject x="14" y="286" width="240" height="44"><div xmlns="http://www.w3.org/1999/xhtml" style="font-family:'STIX Two Text',serif; font-size:12.6px; line-height:1.36; color:#222; text-align:justify;">Tái lập bài gốc IterCOMP và so sánh trên câu hỏi khó 2 đến 4 bước.</div></foreignObject>
 <text x="14" y="348" text-anchor="start" font-family="STIX Two Text" font-weight="700" font-size="12" fill="#777">Số câu</text>
-<foreignObject x="14" y="354" width="240" height="64"><div xmlns="http://www.w3.org/1999/xhtml" style="font-family:'STIX Two Text',serif; font-size:12.6px; line-height:1.36; color:#222; text-align:justify;">Toàn bộ 2,417 câu tập dev.</div></foreignObject>
+<foreignObject x="14" y="354" width="240" height="64"><div xmlns="http://www.w3.org/1999/xhtml" style="font-family:'STIX Two Text',serif; font-size:12.6px; line-height:1.36; color:#222; text-align:justify;">Toàn bộ 2,417 câu tập đánh giá (dev).</div></foreignObject>
 <rect x="284" y="0" width="268" height="426" rx="8" fill="#FAFAFA" stroke="#CFCFCF" stroke-width="1.4"/>
 <rect x="296" y="12" width="244" height="56" rx="8" fill="#FEF6DA" stroke="#B7791F" stroke-width="1.4"/>
 <text x="418.0" y="36" text-anchor="middle" font-family="STIX Two Text" font-weight="700" font-size="15.5" fill="#222">2WikiMultiHopQA</text>
@@ -876,7 +876,7 @@
 <text x="298" y="280" text-anchor="start" font-family="STIX Two Text" font-weight="700" font-size="12" fill="#777">Dùng để</text>
 <foreignObject x="298" y="286" width="240" height="44"><div xmlns="http://www.w3.org/1999/xhtml" style="font-family:'STIX Two Text',serif; font-size:12.6px; line-height:1.36; color:#222; text-align:justify;">Hoàn thiện đủ 3 bộ tiếng Anh của bài gốc (bắc cầu và so sánh).</div></foreignObject>
 <text x="298" y="348" text-anchor="start" font-family="STIX Two Text" font-weight="700" font-size="12" fill="#777">Số câu</text>
-<foreignObject x="298" y="354" width="240" height="64"><div xmlns="http://www.w3.org/1999/xhtml" style="font-family:'STIX Two Text',serif; font-size:12.6px; line-height:1.36; color:#222; text-align:justify;">Toàn bộ 12,576 câu tập dev.</div></foreignObject>
+<foreignObject x="298" y="354" width="240" height="64"><div xmlns="http://www.w3.org/1999/xhtml" style="font-family:'STIX Two Text',serif; font-size:12.6px; line-height:1.36; color:#222; text-align:justify;">Toàn bộ 12,576 câu tập đánh giá (dev).</div></foreignObject>
 <rect x="568" y="0" width="268" height="426" rx="8" fill="#FAFAFA" stroke="#CFCFCF" stroke-width="1.4"/>
 <rect x="580" y="12" width="244" height="56" rx="8" fill="#FDE2C8" stroke="#C05621" stroke-width="1.4"/>
 <text x="702.0" y="36" text-anchor="middle" font-family="STIX Two Text" font-weight="700" font-size="15.5" fill="#222">HotpotQA &amp; HotpotQA-VN</text>
@@ -900,13 +900,13 @@
 <text x="866" y="280" text-anchor="start" font-family="STIX Two Text" font-weight="700" font-size="12" fill="#777">Dùng để</text>
 <foreignObject x="866" y="286" width="240" height="44"><div xmlns="http://www.w3.org/1999/xhtml" style="font-family:'STIX Two Text',serif; font-size:12.6px; line-height:1.36; color:#222; text-align:justify;">Kiểm tra thêm trên câu hỏi viết gốc bằng tiếng Việt.</div></foreignObject>
 <text x="866" y="348" text-anchor="start" font-family="STIX Two Text" font-weight="700" font-size="12" fill="#777">Số câu</text>
-<foreignObject x="866" y="354" width="240" height="64"><div xmlns="http://www.w3.org/1999/xhtml" style="font-family:'STIX Two Text',serif; font-size:12.6px; line-height:1.36; color:#222; text-align:justify;">Giữ 329 trên 1,003 câu validation.<div style="font-style:italic; font-size:11.5px; color:#B83227; margin-top:4px; text-align:left;">đã loại 38% câu 1 đoạn, 30% câu có/không</div></div></foreignObject>
+<foreignObject x="866" y="354" width="240" height="64"><div xmlns="http://www.w3.org/1999/xhtml" style="font-family:'STIX Two Text',serif; font-size:12.6px; line-height:1.36; color:#222; text-align:justify;">Giữ 329 trên 1,003 câu tập đánh giá (val).<div style="font-style:italic; font-size:11.5px; color:#B83227; margin-top:4px; text-align:left;">đã loại 38% câu 1 đoạn, 30% câu có/không</div></div></foreignObject>
 </svg>
       </div>
 
       <div class="page-num">
         <span>LM10: Prompt Compression for Multi-Step QA</span>
-        <span>6 / 15</span>
+        <span>6 / 16</span>
       </div>
     </section>
 
@@ -1043,7 +1043,7 @@
 
       <div class="page-num">
         <span>LM10: Section 4.2, Yun &amp; Kim (ACL 2026)</span>
-        <span>7 / 15</span>
+        <span>7 / 16</span>
       </div>
     </section>
 
@@ -1132,11 +1132,90 @@
 
       <div class="page-num">
         <span>LM10: Prompt Compression for Multi-Step QA</span>
-        <span>8 / 15</span>
+        <span>8 / 16</span>
       </div>
     </section>
 
     <section class="slide" data-slide="9">
+      <div class="sec-note">5. Mô hình &amp; phương pháp dự kiến</div>
+      <h1 class="title">Cơ sở &amp; công thức Ngưỡng động từ vòng 2</h1>
+
+      <div class="content" style="justify-content:center;">
+        <div style="display:grid; grid-template-columns:1.15fr 1fr; gap:32px; align-items:start;">
+          <div style="display:flex; flex-direction:column; gap:13px;">
+            <h2 class="sec-h2" style="font-size:17px;">4 bước tính toán ở vòng phụ (<em>h</em> ≥ 1)</h2>
+
+            <div style="border-left:3px solid #4B7F52; padding-left:12px; font-size:14px; line-height:1.48; color:#222;">
+              <div><strong style="color:#1E3A24;">1. Tập câu chưa chọn:</strong> <em>U<sub>h</sub></em> = <em>E</em> ∖ <em>E</em><sub>cand</sub><sup>(<em>h</em>−1)</sup></div>
+              <div style="color:#555; font-size:13px;">Loại bỏ các câu đã gom ở những vòng trước để tránh chấm lại.</div>
+            </div>
+
+            <div style="border-left:3px solid #4B7F52; padding-left:12px; font-size:14px; line-height:1.48; color:#222;">
+              <div><strong style="color:#1E3A24;">2. Thống kê phân phối điểm kép trên <em>U<sub>h</sub></em>:</strong> <em>μ<sub>h</sub></em> = mean(<em>S</em>), <em>σ<sub>h</sub></em> = std(<em>S</em>)</div>
+              <div style="color:#555; font-size:13px;">Tính điểm <em>S</em><sub>dual</sub>(<em>q</em><sup>(<em>h</em>)</sup>, <em>e</em>) của <strong>bge-m3</strong> theo truy vấn phụ ở vòng hiện tại.</div>
+            </div>
+
+            <div style="border-left:3px solid #4B7F52; padding-left:12px; font-size:14px; line-height:1.48; color:#222;">
+              <div><strong style="color:#1E3A24;">3. Ngưỡng động đuôi phải (z-score):</strong> <em>S</em><sub>dual</sub>(<em>q</em><sup>(<em>h</em>)</sup>, <em>e</em>) ≥ <em>μ<sub>h</sub></em> + <em>α</em><em>σ<sub>h</sub></em></div>
+              <div style="color:#555; font-size:13px;">Chỉ giữ câu vượt trội hơn mặt bằng cụm nhiễu ít nhất <em>α</em> lần độ lệch chuẩn.</div>
+            </div>
+
+            <div style="border-left:3px solid #4B7F52; padding-left:12px; font-size:14px; line-height:1.48; color:#222;">
+              <div><strong style="color:#1E3A24;">4. Kẹp ngân sách mỗi vòng:</strong> <em>m</em> ∈ [2, 5] câu</div>
+              <div style="color:#555; font-size:13px;">Xếp giảm dần theo <em>S</em><sub>dual</sub>: tối thiểu 2 câu (nếu |<em>U<sub>h</sub></em>| &lt; 2 lấy hết), tối đa 5 câu để khóa trần nhiễu.</div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <h2 class="sec-h2" style="font-size:17px;">Cơ sở thống kê &amp; cách kiểm chứng</h2>
+            <svg viewBox="0 0 440 168" width="100%" height="162">
+              <defs>
+                <marker id="arr16a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#333"/>
+                </marker>
+              </defs>
+              <path d="M 38 138 C 68 136, 88 28, 118 28 C 150 28, 184 96, 238 114 L 238 138 Z" fill="#EFEFEF"/>
+              <path d="M 238 138 L 238 114 C 272 124, 304 129, 330 131 L 330 138 Z" fill="#FADBD8"/>
+              <path d="M 330 138 L 330 131 C 348 120, 358 114, 368 122 C 380 130, 390 136, 402 138 Z" fill="#D7EAD9"/>
+              <path d="M 38 138 C 68 136, 88 28, 118 28 C 150 28, 184 96, 238 114 C 272 124, 304 129, 330 131 C 348 120, 358 114, 368 122 C 380 130, 390 136, 402 138" fill="none" stroke="#222" stroke-width="1.6"/>
+              <line x1="28" y1="138" x2="28" y2="14" stroke="#333" stroke-width="1.2" marker-end="url(#arr16a)"/>
+              <text x="14" y="78" text-anchor="middle" font-family="STIX Two Text" font-size="12" font-weight="600" fill="#333" transform="rotate(-90 14 78)">Số câu</text>
+              <line x1="28" y1="138" x2="422" y2="138" stroke="#333" stroke-width="1.2" marker-end="url(#arr16a)"/>
+
+              <line x1="118" y1="26" x2="118" y2="138" stroke="#666" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <text x="118" y="18" text-anchor="middle" font-family="STIX Two Text" font-style="italic" font-size="12.5" fill="#444">μₕ</text>
+
+              <line x1="238" y1="44" x2="238" y2="138" stroke="#B83227" stroke-width="1.4" stroke-dasharray="4 3"/>
+              <text x="238" y="36" text-anchor="middle" font-family="STIX Two Text" font-size="12" fill="#B83227">top 10% cố định</text>
+
+              <line x1="330" y1="30" x2="330" y2="138" stroke="#4B7F52" stroke-width="1.7"/>
+              <text x="330" y="21" text-anchor="middle" font-family="STIX Two Text" font-weight="700" font-size="12.5" fill="#4B7F52">μₕ + ασₕ</text>
+              <text x="366" y="104" text-anchor="middle" font-family="STIX Two Text" font-style="italic" font-size="11.5" fill="#2F6B3B">2 đến 5 câu</text>
+              <text x="225" y="158" text-anchor="middle" font-family="STIX Two Text" font-size="12" font-weight="600" fill="#333">Điểm kép bge-m3 (thấp → cao)</text>
+            </svg>
+
+            <div style="border-left:3px solid #2B6CB0; padding-left:12px; font-size:13.2px; line-height:1.45; color:#333;">
+              <strong style="color:#1E40AF;">Vì sao không cố định 10%:</strong> câu hỏi phụ vòng 2+ thu hẹp về 1 thực thể nên phân phối lệch phải mạnh, phần trăm cố định dễ kéo thêm nhiễu sát đuôi.
+            </div>
+
+            <div style="border-left:3px solid #4B7F52; padding-left:12px; font-size:13.2px; line-height:1.45; color:#333;">
+              <strong style="color:#1E3A24;">Chọn tham số không lộ nhãn:</strong> chỉnh <em>α</em> trên tập nhỏ tách riêng từ tập train, giữ cố định khi đánh giá.
+            </div>
+
+            <div style="border-left:3px solid #C05621; padding-left:12px; font-size:13.2px; line-height:1.45; color:#333;">
+              <strong style="color:#9C4221;">Kiểm tra trung thực ở Exp 3:</strong> ghi log tỷ lệ vòng chạm cận 2 hoặc cận 5 và so thẳng với lọc cứng top 10% trong bảng Ablation.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-num">
+        <span>LM10: Prompt Compression for Multi-Step QA</span>
+        <span>9 / 16</span>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="10">
       <div class="sec-note">5. Mô hình &amp; phương pháp dự kiến</div>
       <h1 class="title">Các hệ thống đối chứng &amp; công cụ triển khai</h1>
 
@@ -1196,24 +1275,24 @@
           </div>
           <div style="border-left:3px solid #4B7F52; padding-left:12px; font-size:13.3px; line-height:1.55; color:#333;">
             <div style="font-weight:700; color:#222; margin-bottom:4px;">Điều phối vòng lặp</div>
-            <div>IterCOMP: <strong style="color:#1E3A5F;">Gemini 3.5 Flash-Lite</strong> quyết định dừng &amp; sinh câu hỏi phụ.</div>
-            <div>BridgeCOMP: <strong style="color:#1E3A5F;">gemini-decision-2</strong> quyết định dừng; <strong style="color:#1E3A5F;">Gemini 3.5 Flash-Lite</strong> sinh câu hỏi phụ.</div>
+            <div>LLM điều phối: <strong style="color:#1E3A5F;">Gemini 3.5 Flash-Lite</strong></div>
+            <div>Cổng dừng: <strong style="color:#1E3A5F;">gemini-decision-2</strong></div>
           </div>
           <div style="border-left:3px solid #2B6CB0; padding-left:12px; font-size:13.3px; line-height:1.55; color:#333;">
             <div style="font-weight:700; color:#222; margin-bottom:4px;">Reader LLM (dùng chung)</div>
             <div>Reader chính: <strong style="color:#1E3A5F;">Gemini 3.5 Flash-Lite</strong></div>
-            <div>Kiểm tra độ bền: <strong style="color:#1E3A5F;">Gemini 3.1 Flash-Lite</strong></div>
+            <div>Kiểm tra độ bền: <strong style="color:#1E3A5F;">Qwen2.5-7B</strong></div>
           </div>
         </div>
       </div>
 
       <div class="page-num">
         <span>LM10: Prompt Compression for Multi-Step QA</span>
-        <span>9 / 15</span>
+        <span>10 / 16</span>
       </div>
     </section>
 
-    <section class="slide" data-slide="10">
+    <section class="slide" data-slide="11">
       <div class="sec-note">6. Kế hoạch thực nghiệm &amp; đánh giá</div>
       <h1 class="title">Hệ thống độ đo tự động &amp; đánh giá bổ sung</h1>
 
@@ -1232,17 +1311,17 @@
           <rect x="430" y="14" width="170" height="58" rx="8" fill="#D6E8FA" stroke="#2B6CB0" stroke-width="1.4"/>
           <text x="515.0" y="39" text-anchor="middle" font-family="STIX Two Text" font-weight="700" font-size="15" fill="#1E40AF">Prompt nén</text>
           <text x="515.0" y="60" text-anchor="middle" font-family="STIX Two Text" font-style="italic" font-size="12.5" fill="#444">28 câu, 450 token</text>
-          <line x1="603" y1="43" x2="651" y2="43" stroke="#333" stroke-width="1.5" marker-end="url(#arr15)"/>
-          <rect x="655" y="14" width="130" height="58" rx="8" fill="#FDE68A" stroke="#B7791F" stroke-width="1.4"/>
-          <text x="720.0" y="39" text-anchor="middle" font-family="STIX Two Text" font-weight="700" font-size="15" fill="#222">Reader</text>
-          <text x="720.0" y="60" text-anchor="middle" font-family="STIX Two Text" font-style="italic" font-size="10.5" fill="#444">Gemini 3.5 Flash-Lite</text>
-          <line x1="788" y1="43" x2="836" y2="43" stroke="#333" stroke-width="1.5" marker-end="url(#arr15)"/>
-          <rect x="840" y="14" width="270" height="58" rx="8" fill="#FADBD8" stroke="#B83227" stroke-width="1.4"/>
-          <text x="975.0" y="39" text-anchor="middle" font-family="STIX Two Text" font-weight="700" font-size="15" fill="#7A2018">Câu trả lời</text>
-          <text x="975.0" y="60" text-anchor="middle" font-family="STIX Two Text" font-style="italic" font-size="12.5" fill="#444">"Hà Nam"</text>
+          <line x1="603" y1="43" x2="645" y2="43" stroke="#333" stroke-width="1.5" marker-end="url(#arr15)"/>
+          <rect x="649" y="14" width="162" height="58" rx="8" fill="#FDE68A" stroke="#B7791F" stroke-width="1.4"/>
+          <text x="730.0" y="39" text-anchor="middle" font-family="STIX Two Text" font-weight="700" font-size="15" fill="#222">Reader</text>
+          <text x="730.0" y="60" text-anchor="middle" font-family="STIX Two Text" font-style="italic" font-size="11.8" fill="#444">Gemini 3.5 Flash-Lite</text>
+          <line x1="814" y1="43" x2="854" y2="43" stroke="#333" stroke-width="1.5" marker-end="url(#arr15)"/>
+          <rect x="858" y="14" width="252" height="58" rx="8" fill="#FADBD8" stroke="#B83227" stroke-width="1.4"/>
+          <text x="984.0" y="39" text-anchor="middle" font-family="STIX Two Text" font-weight="700" font-size="15" fill="#7A2018">Câu trả lời</text>
+          <text x="984.0" y="60" text-anchor="middle" font-family="STIX Two Text" font-style="italic" font-size="12.5" fill="#444">"Hà Nam"</text>
           <line x1="515" y1="72" x2="515" y2="106" stroke="#2B6CB0" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr15)"/>
           <text x="310" y="100" text-anchor="middle" font-family="STIX Two Text" font-weight="700" font-size="14" fill="#1E40AF">Đo trên prompt nén</text>
-          <line x1="975" y1="72" x2="975" y2="106" stroke="#B83227" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr15)"/>
+          <line x1="984" y1="72" x2="984" y2="106" stroke="#B83227" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr15)"/>
           <text x="867" y="100" text-anchor="middle" font-family="STIX Two Text" font-weight="700" font-size="14" fill="#7A2018">Đo trên câu trả lời</text>
           <rect x="36" y="112" width="172" height="88" rx="8" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.4"/>
           <text x="122.0" y="131" text-anchor="middle" font-family="STIX Two Text" font-weight="700" font-size="14.5" fill="#1E40AF">Tỷ lệ nén</text>
@@ -1276,16 +1355,16 @@
           <text x="1090" y="262" text-anchor="end" font-family="STIX Two Text" font-weight="700" font-size="13.5" fill="#4B7F52">BridgeCOMP: 0.51 USD / 1,000 câu (đã tính Gate, giảm 32%)</text>
           <text x="560" y="300" text-anchor="middle" font-family="STIX Two Text" font-weight="600" font-style="italic" font-size="13.5" fill="#B83227">EM chấm 0 dù "Hà Nam" là đúng, nên cần thêm LLM chấm và người chấm (100 câu, Cohen's kappa ≥ 0.75).</text>
           </svg>
-
+        
       </div>
 
       <div class="page-num">
         <span>LM10: Prompt Compression for Multi-Step QA</span>
-        <span>10 / 15</span>
+        <span>11 / 16</span>
       </div>
     </section>
 
-    <section class="slide" data-slide="11">
+    <section class="slide" data-slide="12">
       <div class="sec-note">6. Kế hoạch thực nghiệm &amp; đánh giá</div>
       <h1 class="title">4 kịch bản thực nghiệm &amp; kiểm chứng giả thuyết</h1>
 
@@ -1316,7 +1395,7 @@
           <tbody>
             <tr>
               <td><strong style="color:#2B6CB0;">Exp 1. Benchmark chính (EN &amp; VN)</strong></td>
-              <td>Chạy đủ 6 hệ thống trên Reader chính (<strong>Gemini 3.5 Flash-Lite</strong>); kiểm tra độ bền với <strong>Gemini 3.1 Flash-Lite</strong> trên MuSiQue.</td>
+              <td>Chạy đủ 6 hệ thống trên Reader chính (<strong>Gemini 3.5 Flash-Lite</strong>); kiểm tra độ bền với <strong>Qwen2.5-7B</strong> trên MuSiQue.</td>
               <td>Kiểm chứng <strong>H1, H3</strong> qua EM, F1, độ phủ bằng chứng và chênh lệch Anh/Việt.</td>
             </tr>
             <tr>
@@ -1326,7 +1405,7 @@
             </tr>
             <tr>
               <td><strong style="color:#C05621;">Exp 3. Cắt bỏ thành phần (Ablation)</strong></td>
-              <td>Bóc tách riêng Neo tiêu đề, Ngưỡng động, điểm ngữ nghĩa/từ khóa; thử thay Gate bằng <strong>Qwen3.5-4B</strong> hoặc bỏ Gate.</td>
+              <td>Bóc tách riêng Neo tiêu đề, Ngưỡng động, điểm ngữ nghĩa/từ khóa; thử thay Gate bằng <strong>Gemini 3.5 Flash-Lite</strong> hoặc bỏ Gate.</td>
               <td>Định lượng đóng góp riêng của từng cải tiến trong BridgeCOMP.</td>
             </tr>
             <tr>
@@ -1340,11 +1419,11 @@
 
       <div class="page-num">
         <span>LM10: Prompt Compression for Multi-Step QA</span>
-        <span>11 / 15</span>
+        <span>12 / 16</span>
       </div>
     </section>
 
-    <section class="slide" data-slide="12">
+    <section class="slide" data-slide="13">
       <div class="sec-note">7. Kế hoạch phân tích kết quả</div>
       <h1 class="title">Cây chẩn đoán 4 nhóm lỗi cho error analysis</h1>
 
@@ -1419,11 +1498,11 @@
 
       <div class="page-num">
         <span>LM10: Prompt Compression for Multi-Step QA</span>
-        <span>12 / 15</span>
+        <span>13 / 16</span>
       </div>
     </section>
 
-    <section class="slide" data-slide="13">
+    <section class="slide" data-slide="14">
       <div class="sec-note">7. Kế hoạch phân tích kết quả</div>
       <h1 class="title">So sánh chạy từng bước: IterCOMP và BridgeCOMP</h1>
       <p class="lead" style="margin-bottom:2px; font-size:14.5px;">Câu hỏi: <em>"Năm tác giả truyện ngắn 'Chí Phèo' ra đời, quê ông thuộc tỉnh nào?"</em> (đầu vào: 20 đoạn, ~118 câu → đáp án: <strong>Hà Nam</strong>)</p>
@@ -1562,11 +1641,11 @@
 
       <div class="page-num">
         <span>LM10: Prompt Compression for Multi-Step QA</span>
-        <span>13 / 15</span>
+        <span>14 / 16</span>
       </div>
     </section>
 
-    <section class="slide" data-slide="14">
+    <section class="slide" data-slide="15">
       <div class="sec-note">8. Tóm tắt &amp; hướng phát triển</div>
       <h1 class="title">Tóm tắt đề xuất &amp; hướng phát triển</h1>
 
@@ -1583,7 +1662,7 @@
           </tbody>
         </table>
 
-        <p style="margin:6px 0 0 0; font-size:14.5px; color:#333;"><strong>Cần kiểm chứng:</strong> prompt ngắn hơn và chi phí điều phối thấp hơn mà F1 không giảm, trên cả tiếng Anh và tiếng Việt (Exp 1 đến 4, slide 11).</p>
+        <p style="margin:6px 0 0 0; font-size:14.5px; color:#333;"><strong>Cần kiểm chứng:</strong> prompt ngắn hơn và chi phí điều phối thấp hơn mà F1 không giảm, trên cả tiếng Anh và tiếng Việt (Exp 1 đến 4, slide 12).</p>
 
         <div style="margin-top:6px;">
           <h2 class="sec-h2" style="font-size:16px; margin-bottom:8px;">Hướng phát triển sau đồ án</h2>
@@ -1606,11 +1685,11 @@
 
       <div class="page-num">
         <span>LM10: Prompt Compression for Multi-Step QA</span>
-        <span>14 / 15</span>
+        <span>15 / 16</span>
       </div>
     </section>
 
-    <section class="slide" data-slide="15">
+    <section class="slide" data-slide="16">
       <div class="sec-note">9. Tài liệu tham khảo</div>
       <h1 class="title">Tài liệu tham khảo</h1>
       <p class="lead" style="margin-bottom:12px; font-size:14.5px;">Các bài báo, bộ dữ liệu và công cụ được trích dẫn trong bài trình bày (số liệu đối chứng ở Tables 3, 6 lấy từ Yun &amp; Kim [1]).</p>
@@ -1645,7 +1724,7 @@
 
       <div class="page-num">
         <span>LM10: Prompt Compression for Multi-Step QA</span>
-        <span>15 / 15</span>
+        <span>16 / 16</span>
       </div>
     </section>
 
@@ -1654,7 +1733,7 @@
   <!-- Minimal Presenter Controls (Hidden when printing) -->
   <div id="presenter-bar" aria-label="Điều khiển trình chiếu">
     <button id="btn-prev" title="Slide trước (←)">◀</button>
-    <span id="slide-counter">01 / 17</span>
+    <span id="slide-counter">01 / 16</span>
     <button id="btn-next" title="Slide sau (→)">▶</button>
     <button id="btn-grid" title="Xem lưới tất cả slide (G)">Lưới (G)</button>
     <button id="btn-print" class="primary" title="Xuất PDF 16:9">Lưu PDF / Print</button>
