@@ -1647,26 +1647,26 @@
 
     <section class="slide" data-slide="15">
       <div class="sec-note">7. Kết quả thực nghiệm</div>
-      <h1 class="title">BridgeCOMP: kết quả chạy thử</h1>
-      <p class="lead">Kết quả trên các câu đã hoàn thành trước khi dừng, chưa phải toàn bộ tập dữ liệu.</p>
+      <h1 class="title">IterCOMP và BridgeCOMP: kết quả chạy thử</h1>
+      <p class="lead" style="margin-bottom:10px;">Snapshot 12:59 ngày 17/12/2026 · Kết quả từng phần, chưa hoàn tất bộ dữ liệu.</p>
 
-      <div class="content" style="justify-content:center; gap:20px;">
-        <table class="booktabs" style="font-size:18px;">
+      <div class="content" style="justify-content:center; gap:12px;">
+        <table class="booktabs" style="font-size:16px;">
           <thead>
-            <tr><th style="width:36%; font-size:17px;">Chỉ số</th><th style="width:32%; font-size:17px;">MuSiQue dev (EN)</th><th style="font-size:17px;">VIMQA validation (VI)</th></tr>
+            <tr><th style="width:24%; font-size:15px;">Chỉ số</th><th style="width:19%; font-size:15px; color:#1E40AF;">IterCOMP<br>MuSiQue dev</th><th style="width:19%; font-size:15px; color:#2D5E36;">BridgeCOMP<br>MuSiQue dev</th><th style="width:19%; font-size:15px; color:#1E40AF;">IterCOMP<br>VIMQA validation</th><th style="font-size:15px; color:#2D5E36;">BridgeCOMP<br>VIMQA validation</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>Số câu hoàn thành</strong></td><td>68 / 2.417</td><td>10 / 1.003</td></tr>
-            <tr><td><strong>EM / F1</strong></td><td>32,35% / <strong>40,65%</strong></td><td>40,00% / <strong>65,76%</strong></td></tr>
-            <tr><td>Vòng lặp trung bình</td><td>3,16</td><td>1,50</td></tr>
-            <tr><td>Thời gian trung bình / câu</td><td>28,34 giây</td><td>12,91 giây</td></tr>
-            <tr><td>Token input reader / câu</td><td>718,57</td><td>412,00</td></tr>
-            <tr><td>Token context giữ lại (BGE-M3)</td><td>29,15%</td><td>22,07%</td></tr>
+            <tr><td><strong>Số câu hoàn thành</strong></td><td>43 / 2.417</td><td>68 / 2.417</td><td>73 / 1.003</td><td>10 / 1.003</td></tr>
+            <tr><td><strong>EM / F1</strong></td><td>32,56% / <strong>39,16%</strong></td><td>32,35% / <strong>40,65%</strong></td><td>43,84% / <strong>63,48%</strong></td><td>40,00% / <strong>65,76%</strong></td></tr>
+            <tr><td>Vòng trung bình</td><td>3,23</td><td>3,16</td><td>1,86</td><td>1,50</td></tr>
+            <tr><td>Thời gian / câu</td><td>17,73 giây</td><td>28,34 giây</td><td>18,89 giây</td><td>12,91 giây</td></tr>
+            <tr><td>Token input reader / câu</td><td>576,28</td><td>718,57</td><td>277,25</td><td>412,00</td></tr>
+            <tr><td>Context giữ lại (BGE-M3)</td><td>19,95%</td><td>29,15%</td><td>15,09%</td><td>22,07%</td></tr>
           </tbody>
         </table>
-        <div style="font-size:14px; line-height:1.55; color:#444; border-left:3px solid #4B7F52; padding-left:14px;">
-          <strong>Cấu hình:</strong> Gate Gemini Decision 2; reader Gemini 3.5 Flash-Lite. MuSiQue gộp 53 câu dùng controller Gemini 3.5 Flash-Lite và 15 câu dùng Gemma 4 26B; 10 câu VIMQA dùng Gemini controller.<br>
-          <strong>Giới hạn:</strong> mẫu nhỏ, chưa chạy full; không so sánh trực tiếp hai controller vì chúng xử lý các câu khác nhau. Chuẩn hóa F1 chưa được xác thực riêng cho tiếng Việt.
+        <div style="font-size:13.5px; line-height:1.5; color:#444; border-left:3px solid #4B7F52; padding-left:14px;">
+          <strong>Controller (Gemini / Gemma 4):</strong> IterCOMP MuSiQue 43 / 0, VIMQA 51 / 22; BridgeCOMP MuSiQue 53 / 15, VIMQA 10 / 0. BridgeCOMP dùng thêm gate Gemini Decision 2; reader chung Gemini 3.5 Flash-Lite.<br>
+          <strong>Giới hạn:</strong> Các tập câu hỏi và cấu hình controller chưa khớp; không suy ra phương pháp nào tốt hơn từ bảng này. Mẫu nhỏ; F1 tiếng Việt chưa được xác thực riêng. Kết quả gộp ưu tiên Gemma khi trùng ID.
         </div>
       </div>
 
