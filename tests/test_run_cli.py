@@ -14,7 +14,9 @@ class ReaderModelTests(unittest.TestCase):
         for method, environment, expected in [
             ('itercomp', {'GEMINI_CONTROLLER_MODEL': 'bridge-model'}, 'gemma-4-26b-a4b-it'),
             ('itercomp', {'ITERCOMP_CONTROLLER_MODEL': 'custom-model'}, 'custom-model'),
-            ('bridgecomp', {'ITERCOMP_CONTROLLER_MODEL': 'custom-model'}, 'gemini-3.5-flash-lite'),
+            ('bridgecomp', {'ITERCOMP_CONTROLLER_MODEL': 'custom-model',
+                            'GEMINI_CONTROLLER_MODEL': 'legacy-model'}, 'gemma-4-26b-a4b-it'),
+            ('bridgecomp', {'BRIDGECOMP_CONTROLLER_MODEL': 'custom-bridge-model'}, 'custom-bridge-model'),
         ]:
             with self.subTest(method=method, environment=environment), tempfile.TemporaryDirectory() as directory:
                 data = Path(directory) / 'data.jsonl'
@@ -30,7 +32,7 @@ class ReaderModelTests(unittest.TestCase):
                     run.main()
                     self.assertEqual(llm.call_args.args[1], expected)
                     self.assertEqual(json.loads(output.read_text())['config']['controller_model'], expected)
-                    os.environ['ITERCOMP_CONTROLLER_MODEL' if method == 'itercomp' else 'GEMINI_CONTROLLER_MODEL'] = 'changed'
+                    os.environ['ITERCOMP_CONTROLLER_MODEL' if method == 'itercomp' else 'BRIDGECOMP_CONTROLLER_MODEL'] = 'changed'
                     with patch.object(run.sys, 'argv', args + ['--resume']), self.assertRaises(SystemExit):
                         run.main()
 

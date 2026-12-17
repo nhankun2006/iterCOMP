@@ -30,8 +30,7 @@ class ModelRoutingTests(unittest.TestCase):
         for method in ('itercomp', 'bridgecomp'):
             with self.subTest(method=method):
                 llm = Gemini.__new__(Gemini)
-                llm.controller_model = ('gemma-4-26b-a4b-it' if method == 'itercomp'
-                                        else 'gemini-3.5-flash-lite')
+                llm.controller_model = 'gemma-4-26b-a4b-it'
                 llm.reader_model = 'gemini-3.5-flash-lite'
                 llm.usage = dict(calls=0, input_tokens=0, output_tokens=0, thought_tokens=0)
                 llm.last_generation_usage = None

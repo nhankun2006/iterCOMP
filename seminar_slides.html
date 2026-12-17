@@ -1114,7 +1114,7 @@
           <div style="display:flex; flex-direction:column; gap:12px;">
             <h2 class="sec-h2" style="font-size:18px;">3. Cổng dừng (gemini-decision-2)</h2>
             <svg viewBox="0 0 330 165" width="100%" height="185">
-              <text x="14" y="14" font-family="STIX Two Text" font-size="12.5" fill="#444">Chi phí điều phối, câu hỏi 3 vòng (USD / 1,000 câu)</text>
+              <text x="14" y="14" font-family="STIX Two Text" font-size="12.5" fill="#444">Ví dụ chi phí cũ, 3 vòng (USD / 1,000 câu)</text>
               <text x="14" y="40" font-family="STIX Two Text" font-size="12.5" fill="#444">IterCOMP</text>
               <rect x="96" y="27" width="186" height="20" rx="3" fill="#FADBD8" stroke="#B83227"/>
               <text x="288" y="41" font-family="STIX Two Text" font-size="12.5" font-weight="700" fill="#B83227">0.74</text>
@@ -1123,9 +1123,9 @@
               <text x="230" y="73" font-family="STIX Two Text" font-size="12.5" font-weight="700" fill="#4B7F52">0.51 (giảm 32%)</text>
               <text x="14" y="104" font-family="STIX Two Text" font-size="12" fill="#444">2 vòng: giảm 51%, 5 vòng: giảm 17%</text>
               <text x="14" y="124" font-family="STIX Two Text" font-size="12" fill="#B83227">Thiệt 6% nếu chạy hết 5 vòng vẫn chưa đủ</text>
-              <text x="14" y="150" font-family="STIX Two Text" font-style="italic" font-size="11" fill="#777">Giá công khai của Google, số vòng theo Table 4 của bài gốc</text>
+              <text x="14" y="150" font-family="STIX Two Text" font-style="italic" font-size="11" fill="#777">Ước tính cũ, chưa đo lại với Gemma 4 26B</text>
             </svg>
-            <div style="font-size:13.5px; color:#444; line-height:1.45; text-align:center;">Chấm đủ/chưa không sinh JSON; thiếu mới gọi LLM</div>
+            <div style="font-size:13.5px; color:#444; line-height:1.45; text-align:center;">Gate chấm đủ/chưa; thiếu mới gọi Gemma 4 26B sinh câu hỏi phụ</div>
           </div>
         </div>
       </div>
@@ -1586,7 +1586,7 @@
           <text x="265" y="181" text-anchor="middle" font-family="STIX Two Text" font-size="12.5" fill="#1E3A24">chưa đủ, cần câu hỏi phụ</text>
           <path d="M 265 188 L 265 200" fill="none" stroke="#C05621" stroke-width="1.5" marker-end="url(#arr19)"/>
           <rect x="165" y="202" width="200" height="38" rx="7" fill="#FEEBC8" stroke="#C05621" stroke-width="1.4"/>
-          <text x="265" y="218" text-anchor="middle" font-family="STIX Two Text" font-weight="700" font-size="12" fill="#9C4221">Câu hỏi phụ (LLM viết)</text>
+          <text x="265" y="218" text-anchor="middle" font-family="STIX Two Text" font-weight="700" font-size="12" fill="#9C4221">Câu hỏi phụ (Gemma 4 26B)</text>
           <text x="265" y="234" text-anchor="middle" font-family="STIX Two Text" font-style="italic" font-size="12.5" fill="#222">"Nam Cao sinh ra ở đâu?"</text>
           <path d="M 365 221 L 400 221 L 400 76 L 423 76" fill="none" stroke="#C05621" stroke-width="1.5" marker-end="url(#arr19)"/>
 
@@ -1603,7 +1603,7 @@
           <text x="535" y="181" text-anchor="middle" font-family="STIX Two Text" font-size="12.5" fill="#1E3A24">chưa đủ, cần câu hỏi phụ</text>
           <path d="M 535 188 L 535 200" fill="none" stroke="#C05621" stroke-width="1.5" marker-end="url(#arr19)"/>
           <rect x="435" y="202" width="200" height="38" rx="7" fill="#FEEBC8" stroke="#C05621" stroke-width="1.4"/>
-          <text x="535" y="218" text-anchor="middle" font-family="STIX Two Text" font-weight="700" font-size="12" fill="#9C4221">Câu hỏi phụ (LLM viết)</text>
+          <text x="535" y="218" text-anchor="middle" font-family="STIX Two Text" font-weight="700" font-size="12" fill="#9C4221">Câu hỏi phụ (Gemma 4 26B)</text>
           <text x="535" y="234" text-anchor="middle" font-family="STIX Two Text" font-style="italic" font-size="11.5" fill="#222">"Năm 1915, Lý Nhân thuộc tỉnh nào?"</text>
           <path d="M 635 221 L 670 221 L 670 76 L 693 76" fill="none" stroke="#C05621" stroke-width="1.5" marker-end="url(#arr19)"/>
 
@@ -1623,7 +1623,7 @@
           <rect x="960" y="96" width="150" height="146" rx="8" fill="#FDE68A" stroke="#B7791F" stroke-width="1.4"/>
           <text x="1035" y="120" text-anchor="middle" font-family="STIX Two Text" font-weight="700" font-size="14.5" fill="#222">Reader</text>
           <text x="1035" y="142" text-anchor="middle" font-family="STIX Two Text" font-size="13" fill="#222">17 câu, 300 token</text>
-          <text x="1035" y="161" text-anchor="middle" font-family="STIX Two Text" font-size="13" fill="#222">0.51 USD / 1,000 câu</text>
+          <text x="1035" y="161" text-anchor="middle" font-family="STIX Two Text" font-size="13" fill="#222">chi phí Gemma chưa đo</text>
           <text x="1035" y="179" text-anchor="middle" font-family="STIX Two Text" font-size="13" fill="#222">(đã tính 3 lần Gate)</text>
           <text x="1035" y="222" text-anchor="middle" font-family="STIX Two Text" font-weight="700" font-size="18" fill="#4B7F52">"Hà Nam"</text>
 
@@ -1657,7 +1657,7 @@
           <tbody>
             <tr><td><strong>1. Câu đem chấm điểm</strong></td><td>câu đứng một mình, có thể mở đầu bằng "Ông", "Nó"</td><td>gắn thêm tên đoạn văn vào đầu câu</td><td><em>"Ông sinh năm 1915…"</em> thành <em>"[Nam Cao] Ông sinh năm 1915…"</em></td></tr>
             <tr><td><strong>2. Số câu thêm từ vòng 2</strong></td><td>luôn lấy thêm khoảng 10%</td><td>chỉ lấy câu nổi bật, 2 đến 5 câu</td><td>vòng 2: thêm 3 câu thay vì 9</td></tr>
-            <tr><td><strong>3. Quyết định dừng</strong></td><td>LLM viết JSON ở mọi vòng</td><td>Gate chỉ chấm "đủ chưa"; LLM chỉ viết câu hỏi phụ khi cần</td><td>0.51 thay vì 0.74 USD / 1,000 câu</td></tr>
+            <tr><td><strong>3. Quyết định dừng</strong></td><td>LLM viết JSON ở mọi vòng</td><td>Gemini Decision 2 chấm "đủ chưa"; Gemma 4 26B viết câu hỏi phụ khi cần</td><td>Chi phí với Gemma 4 chưa đo</td></tr>
             <tr><td><strong>Kết quả ví dụ</strong></td><td>28 câu, 450 token</td><td>17 câu, 300 token</td><td>cùng đáp án "Hà Nam"</td></tr>
           </tbody>
         </table>
