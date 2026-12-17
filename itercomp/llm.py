@@ -11,7 +11,8 @@ class Gemini:
         from google.genai import types
         if not api_key:
             raise ValueError('Set GEMINI_API_KEY in .env or your environment.')
-        self.client = genai.Client(api_key=api_key)
+        # Decisions API requires v1beta; this client also serves controller and reader calls.
+        self.client = genai.Client(api_key=api_key, http_options={'api_version': 'v1beta'})
         self.types = types
         self.controller_model = controller_model
         self.reader_model = reader_model
