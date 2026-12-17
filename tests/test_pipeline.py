@@ -9,7 +9,7 @@ from itercomp.pipeline import adaptive_select, run_example
 from itercomp.llm import Gemini
 from itercomp.retriever import BGERetriever
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 
 class FakeRetriever:
@@ -47,6 +47,11 @@ def fixture():
 
 
 class PipelineTests(unittest.TestCase):
+    def test_gemini_client_uses_v1beta_for_decisions(self):
+        with patch('google.genai.Client') as client:
+            Gemini('test-key', 'controller', 'reader')
+        client.assert_called_once_with(api_key='test-key', http_options={'api_version': 'v1beta'})
+
     def test_bridge_gate_and_accumulation(self):
         class Retriever(FakeRetriever):
             def prepare(self, segments, anchored=False):
