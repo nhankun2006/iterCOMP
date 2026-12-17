@@ -52,7 +52,9 @@ def main():
     data_hash = hashlib.sha256(data_path.read_bytes()).hexdigest()
     config = {'dataset': args.dataset, 'data_sha256': data_hash, 'method': args.method,
               'percentile': percentile, 'weight': args.weight, 'max_iterations': args.max_iterations,
-              'controller_model': os.getenv('GEMINI_CONTROLLER_MODEL', 'gemini-3.5-flash-lite'),
+              'controller_model': (os.getenv('ITERCOMP_CONTROLLER_MODEL', 'gemma-4-26b-a4b-it')
+                                   if args.method == 'itercomp' else
+                                   os.getenv('GEMINI_CONTROLLER_MODEL', 'gemini-3.5-flash-lite')),
               'reader_model': args.reader_model or os.getenv('GEMINI_READER_MODEL', 'gemini-3.5-flash-lite'),
               'temperature': float(os.getenv('GEMINI_TEMPERATURE', '0')),
               'bge_model': os.getenv('BGE_MODEL', 'BAAI/bge-m3'),

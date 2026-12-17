@@ -954,15 +954,15 @@
 <text x="565" y="102" text-anchor="middle" font-family="STIX Two Text" font-style="italic" font-size="11" fill="#4B7F52">cộng dồn qua mỗi vòng</text>
 <path d="M 664 163 L 706 163" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#A7)"/>
 <rect x="708" y="128" width="202" height="70" rx="8" fill="#EAF3FD" stroke="#2B6CB0" stroke-width="1.6"/>
-<text x="809" y="152" text-anchor="middle" font-family="STIX Two Text" font-weight="700" font-size="13.5" fill="#1E40AF">LLM Controller (JSON)</text>
-<text x="809" y="171" text-anchor="middle" font-family="STIX Two Text" font-size="12" fill="#333">Đối chiếu câu hỏi gốc:</text>
+<text x="809" y="152" text-anchor="middle" font-family="STIX Two Text" font-weight="700" font-size="13.5" fill="#1E40AF">Gemma 4 26B Controller</text>
+<text x="809" y="171" text-anchor="middle" font-family="STIX Two Text" font-size="12" fill="#333">JSON: đối chiếu câu hỏi gốc</text>
 <text x="809" y="188" text-anchor="middle" font-family="STIX Two Text" font-style="italic" font-size="12" fill="#2B6CB0">đã đủ để trả lời chưa?</text>
 <path d="M 912 163 L 978 163" fill="none" stroke="#4B7F52" stroke-width="1.8" marker-end="url(#AG7)"/>
 <text x="945" y="152" text-anchor="middle" font-family="STIX Two Text" font-weight="700" font-size="11.5" fill="#4B7F52">Đủ</text>
 <text x="945" y="179" text-anchor="middle" font-family="STIX Two Text" font-style="italic" font-size="10.5" fill="#4B7F52">(hoặc vòng 5)</text>
 <rect x="980" y="133" width="124" height="60" rx="8" fill="#D7EAD9" stroke="#4B7F52" stroke-width="1.6"/>
 <text x="1042" y="158" text-anchor="middle" font-family="STIX Two Text" font-weight="700" font-size="13" fill="#1E3A24">Prompt nén</text>
-<text x="1042" y="177" text-anchor="middle" font-family="STIX Two Text" font-style="italic" font-size="11.5" fill="#2F5E36">→ Reader LLM</text>
+<text x="1042" y="177" text-anchor="middle" font-family="STIX Two Text" font-style="italic" font-size="11.5" fill="#2F5E36">→ Gemini Reader</text>
 <path d="M 809 198 L 809 232" fill="none" stroke="#C05621" stroke-width="1.8" marker-end="url(#AO7)"/>
 <text x="820" y="220" text-anchor="start" font-family="STIX Two Text" font-weight="700" font-size="11.5" fill="#C05621">Chưa đủ</text>
 <rect x="689" y="234" width="240" height="48" rx="8" fill="#FEF1E6" stroke="#C05621" stroke-width="1.6"/>
@@ -1251,7 +1251,7 @@
             </tr>
             <tr>
               <td><strong>5. IterCOMP (tái lập)</strong></td>
-              <td>Cài lại bản ACL 2026: chấm điểm kép, lặp tối đa 5 vòng.</td>
+              <td>Tái lập theo paper: BGE-M3, lặp tối đa 5 vòng; controller Gemma 4 26B qua Gemini API.</td>
               <td>Đối thủ chính (EN &amp; VN)</td>
             </tr>
             <tr style="background:#F2F8F3;">
@@ -1351,8 +1351,8 @@
           <rect x="10" y="218" width="1100" height="56" rx="8" fill="#F6F6F6" stroke="#888" stroke-width="1.4"/>
           <text x="30" y="241" text-anchor="start" font-family="STIX Two Text" font-weight="700" font-size="15" fill="#222">Chi phí &amp; độ trễ của cả hệ thống</text>
           <text x="30" y="262" text-anchor="start" font-family="STIX Two Text" font-style="italic" font-size="13" fill="#666">số lời gọi LLM, tiền (USD / 1,000 câu), giây mỗi câu</text>
-          <text x="1090" y="241" text-anchor="end" font-family="STIX Two Text" font-size="13.5" fill="#222">Ước tính phần điều phối (3 vòng), IterCOMP: 0.74 USD / 1,000 câu</text>
-          <text x="1090" y="262" text-anchor="end" font-family="STIX Two Text" font-weight="700" font-size="13.5" fill="#4B7F52">BridgeCOMP: 0.51 USD / 1,000 câu (đã tính Gate, giảm 32%)</text>
+          <text x="1090" y="241" text-anchor="end" font-family="STIX Two Text" font-size="13.5" fill="#222">Ví dụ ước tính cũ (3 vòng): IterCOMP 0.74 USD / 1,000 câu</text>
+          <text x="1090" y="262" text-anchor="end" font-family="STIX Two Text" font-weight="700" font-size="13.5" fill="#4B7F52">BridgeCOMP: 0.51 USD / 1,000 câu; chưa áp dụng giá Gemma 4</text>
           <text x="560" y="300" text-anchor="middle" font-family="STIX Two Text" font-weight="600" font-style="italic" font-size="13.5" fill="#B83227">EM chấm 0 dù "Hà Nam" là đúng, nên cần thêm LLM chấm và người chấm (100 câu, Cohen's kappa ≥ 0.75).</text>
           </svg>
         
@@ -1508,7 +1508,7 @@
       <p class="lead" style="margin-bottom:2px; font-size:14.5px;">Câu hỏi: <em>"Năm tác giả truyện ngắn 'Chí Phèo' ra đời, quê ông thuộc tỉnh nào?"</em> (đầu vào: 20 đoạn, ~118 câu → đáp án: <strong>Hà Nam</strong>)</p>
 
       <div class="content" style="justify-content:center; gap:2px;">
-        <div style="font-size:14px; font-weight:700; color:#7A2018;">A. IterCOMP (bài gốc): 28 câu, 450 token, 0.74 USD / 1,000 câu</div>
+        <div style="font-size:14px; font-weight:700; color:#7A2018;">A. IterCOMP (ví dụ cũ): 28 câu, 450 token; chi phí Gemma 4 chưa đo</div>
         <svg viewBox="0 0 1120 244" width="100%" height="206">
           <defs><marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#333333"/></marker></defs>
           <rect x="10" y="32" width="120" height="52" rx="7" fill="#D6E8FA" stroke="#2B6CB0" stroke-width="1.4"/>
@@ -1567,7 +1567,7 @@
           <text x="1035" y="188" text-anchor="middle" font-family="STIX Two Text" font-weight="700" font-size="18" fill="#4B7F52">"Hà Nam"</text>
         </svg>
 
-        <div style="font-size:14px; font-weight:700; color:#1E3A24; margin-top:2px;">B. BridgeCOMP (đề xuất): 17 câu, 300 token, 0.51 USD / 1,000 câu (đã tính Gate)</div>
+        <div style="font-size:14px; font-weight:700; color:#1E3A24; margin-top:2px;">B. BridgeCOMP (đề xuất): 17 câu, 300 token; chi phí minh họa cũ</div>
         <svg viewBox="0 0 1120 280" width="100%" height="236">
           <defs><marker id="arr19" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#333333"/></marker></defs>
           <rect x="10" y="50" width="120" height="52" rx="7" fill="#D6E8FA" stroke="#2B6CB0" stroke-width="1.4"/>
